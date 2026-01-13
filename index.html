@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FacePost - Executive Minimal</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app-wrapper">
+    <!-- HEADER COMPACTO -->
+    <header id="header">
+      <div id="header-left">
+        <button id="sidebar-toggle" class="icon-btn" title="Alternar Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div id="logo">
+          <i class="fab fa-facebook-f"></i>
+          <span>FacePost</span>
+        </div>
+      </div>
+
+      <div id="header-right">
+        <button id="btn-facebook-action" class="action-btn" title="Abrir Facebook">
+          <i class="fab fa-facebook-f"></i>
+          <span>Abrir Facebook</span>
+        </button>
+
+        <div id="window-controls">
+          <button id="minimize-btn" class="window-btn" title="Minimizar">
+            <i class="fas fa-minus"></i>
+          </button>
+          <button id="maximize-btn" class="window-btn" title="Maximizar">
+            <i class="fas fa-square"></i>
+          </button>
+          <button id="close-btn" class="window-btn close" title="Fechar">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="main-container">
+      <!-- SIDEBAR -->
+      <aside id="sidebar">
+        <nav id="sidebar-nav">
+          <div class="nav-section">
+            <div class="nav-item active" data-view="dashboard-view">
+              <i class="fas fa-chart-line"></i>
+              <span>Dashboard</span>
+            </div>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-section-title">Automação</div>
+            <div class="nav-item" data-view="tool-view-postar-grupos">
+              <i class="fas fa-users"></i>
+              <span>Postar em Grupos</span>
+            </div>
+            <div class="nav-item" data-view="tool-view-postar-paginas">
+              <i class="fas fa-file-alt"></i>
+              <span>Postar em Páginas</span>
+            </div>
+            <div class="nav-item disabled" data-view="maintenance-view" title="Postar no Mural está em desenvolvimento">
+              <i class="fas fa-user-circle"></i>
+              <span>Postar no Mural</span>
+            </div>
+            <div class="nav-item disabled" data-view="maintenance-view" title="Marketplace está em desenvolvimento">
+              <i class="fas fa-store"></i>
+              <span>Marketplace</span>
+            </div>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-section-title">Ferramentas</div>
+            <div class="nav-item disabled" data-view="maintenance-view" title="Mensagens está em desenvolvimento">
+              <i class="fas fa-comment-dots"></i>
+              <span>Mensagens</span>
+            </div>
+            <div class="nav-item disabled" data-view="maintenance-view" title="Adicionar Amigos está em desenvolvimento">
+              <i class="fas fa-user-plus"></i>
+              <span>Adicionar Amigos</span>
+            </div>
+            <div class="nav-item disabled" data-view="maintenance-view" title="Entrar em Grupos está em desenvolvimento">
+              <i class="fas fa-users-cog"></i>
+              <span>Entrar em Grupos</span>
+            </div>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-item" data-view="tool-view-configuracoes">
+              <i class="fas fa-cog"></i>
+              <span>Configurações</span>
+            </div>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- ÁREA DE CONTEÚDO -->
+      <main id="content-area">
+        <!-- DASHBOARD -->
+        <div class="view active" id="dashboard-view">
+          <div class="view-header">
+            <h1>Dashboard</h1>
+            <p>Visão geral das suas automações</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon accent">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value" id="total-grupos">0</div>
+                <div class="stat-label">Grupos Ativos</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon success">
+                <i class="fas fa-paper-plane"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value" id="posts-hoje">0</div>
+                <div class="stat-label">Posts Hoje</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon warning">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value" id="agendados">0</div>
+                <div class="stat-label">Agendados</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon error">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value" id="falhas">0</div>
+                <div class="stat-label">Falhas</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <!-- Progresso -->
+            <div class="card hidden" id="progress-container">
+              <div class="card-header">
+                <h3>Progresso Atual</h3>
+                <span id="progress-text">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div id="progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- Log de Atividades -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Atividade Recente</h3>
+              </div>
+              <div class="card-content">
+                <div id="activity-log">
+                  <div class="activity-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Sistema iniciado</span>
+                    <small>Agora</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MANUTENÇÃO -->
+        <div class="view" id="maintenance-view">
+          <div class="view-header">
+            <h1>Em Desenvolvimento</h1>
+            <p>Esta funcionalidade estará disponível em breve</p>
+          </div>
+          <div class="maintenance-content">
+            <i class="fas fa-tools"></i>
+            <h2>Funcionalidade em Construção</h2>
+            <p>Nossa equipe está trabalhando para disponibilizar esta ferramenta o mais rápido possível.</p>
+          </div>
+        </div>
+
+        <!-- CONFIGURAÇÕES -->
+        <div class="view" id="tool-view-configuracoes">
+          <div class="view-header">
+            <h1>Configurações</h1>
+            <p>Personalize o comportamento do sistema</p>
+          </div>
+
+          <div class="content-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Automação</h3>
+              </div>
+              <div class="card-content">
+                <div class="form-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="auto-scroll">
+                    <span class="checkmark"></span>
+                    <span>Scroll automático na página</span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="aguardar-carregamento">
+                    <span class="checkmark"></span>
+                    <span>Aguardar carregamento completo</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Notificações</h3>
+              </div>
+              <div class="card-content">
+                <div class="form-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="notif-sucesso" checked>
+                    <span class="checkmark"></span>
+                    <span>Notificar quando concluir</span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="notif-erro" checked>
+                    <span class="checkmark"></span>
+                    <span>Notificar em caso de erro</span>
+                  </label>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button class="btn btn-primary" id="salvar-configuracoes">
+                  <i class="fas fa-save"></i>
+                  Salvar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POSTAR EM GRUPOS -->
+        <div class="view" id="tool-view-postar-grupos">
+          <div class="view-header">
+            <h1>Postar em Grupos</h1>
+            <p>Gerencie grupos e configure postagens</p>
+          </div>
+
+          <div class="tab-container">
+            <div class="tab-nav">
+              <button class="tab-btn active" data-tab="grupos">
+                <i class="fas fa-users"></i>
+                Grupos
+              </button>
+              <button class="tab-btn" data-tab="conteudo">
+                <i class="fas fa-edit"></i>
+                Conteúdo
+              </button>
+            </div>
+
+            <div class="tab-content active" id="tab-grupos">
+              <div class="content-grid">
+                <div class="card">
+                  <div class="card-header">
+                    <h3>Gerenciar Grupos</h3>
+                    <div class="header-actions">
+                      <button id="buscar-grupos" class="btn btn-primary btn-sm">
+                        <i class="fas fa-search"></i>
+                        Buscar
+                      </button>
+                      <button id="importar-grupos" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-upload"></i>
+                        Importar
+                      </button>
+                      <button id="exportar-grupos" class="btn btn-secondary btn-sm"> <!-- NOVO BOTÃO -->
+                        <i class="fas fa-download"></i>
+                        Exportar
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-content">
+                    <div class="search-box">
+                      <i class="fas fa-search"></i>
+                      <input type="text" id="filtro-grupos" placeholder="Filtrar grupos...">
+                    </div>
+                    <div class="list-actions">
+                      <button id="selecionar-todos-grupos" class="btn btn-ghost btn-sm">Selecionar Todos</button>
+                      <button id="limpar-selecao-grupos" class="btn btn-ghost btn-sm">Limpar</button>
+                      <span id="grupos-selecionados" class="selection-count">0 selecionados</span>
+                    </div>
+                    <div id="lista-grupos" class="item-list">
+                      <div class="placeholder">
+                        <i class="fas fa-users"></i>
+                        <p>Clique em "Buscar" para carregar seus grupos</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <button id="salvar-selecao-grupos" class="btn btn-success btn-sm"> <!-- ID RENOMEADO -->
+                      <i class="fas fa-save"></i>
+                      Salvar Seleção
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-conteudo">
+              <div class="content-grid">
+                <div class="card">
+                  <div class="card-header">
+                    <h3>Conteúdo da Postagem</h3>
+                  </div>
+                  <div class="card-content">
+                    <div class="form-group">
+                      <label>Texto</label>
+                      <textarea id="texto-post" placeholder="Digite o texto da sua postagem..."></textarea>
+                      <div class="char-counter">
+                        <span id="char-count">0</span>/5000
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label>Imagens</label>
+                      <input type="file" id="upload-imagens" multiple accept="image/*" hidden>
+                      <button id="btn-upload" class="btn btn-secondary">
+                        <i class="fas fa-image"></i>
+                        Adicionar Imagens
+                      </button>
+                      <div id="preview-imagens" class="image-preview"></div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Intervalo (segundos)</label>
+                        <input type="number" id="intervalo-posts" value="30" min="10" max="300">
+                      </div>
+                      <div class="form-group">
+                        <label>Modo</label>
+                        <select id="modo-postagem">
+                          <option value="imediato">Imediato</option>
+                          <option value="agendado">Agendado</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div id="agendamento-container" class="hidden">
+                      <div class="form-row">
+                        <div class="form-group">
+                          <label>Data</label>
+                          <input type="date" id="data-agendamento">
+                        </div>
+                        <div class="form-group">
+                          <label>Hora</label>
+                          <input type="time" id="hora-agendamento">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <button id="salvar-conteudo" class="btn btn-secondary">
+                      <i class="fas fa-save"></i>
+                      Salvar
+                    </button>
+                    <button id="iniciar-postagem-grupos" class="btn btn-success">
+                      <i class="fas fa-play"></i>
+                      Iniciar Postagem
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POSTAR EM PÁGINAS -->
+        <div class="view" id="tool-view-postar-paginas">
+          <div class="view-header">
+            <h1>Postar em Páginas</h1>
+            <p>Gerencie páginas e configure postagens</p>
+          </div>
+
+          <div class="tab-container">
+            <div class="tab-nav">
+              <button class="tab-btn active" data-tab="paginas">
+                <i class="fas fa-file-alt"></i>
+                Páginas
+              </button>
+              <button class="tab-btn" data-tab="conteudo-paginas">
+                <i class="fas fa-edit"></i>
+                Conteúdo
+              </button>
+            </div>
+
+            <div class="tab-content active" id="tab-paginas">
+              <div class="content-grid">
+                <div class="card">
+                  <div class="card-header">
+                    <h3>Gerenciar Páginas</h3>
+                    <div class="header-actions">
+                      <button id="buscar-paginas" class="btn btn-primary btn-sm">
+                        <i class="fas fa-search"></i>
+                        Buscar
+                      </button>
+                      <button id="importar-paginas" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-upload"></i>
+                        Importar
+                      </button>
+                      <button id="exportar-paginas" class="btn btn-secondary btn-sm"> <!-- NOVO BOTÃO -->
+                        <i class="fas fa-download"></i>
+                        Exportar
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-content">
+                    <div class="search-box">
+                      <i class="fas fa-search"></i>
+                      <input type="text" id="filtro-paginas" placeholder="Filtrar páginas...">
+                    </div>
+                    <div class="list-actions">
+                      <button id="selecionar-todas-paginas" class="btn btn-ghost btn-sm">Selecionar Todas</button>
+                      <button id="limpar-selecao-paginas" class="btn btn-ghost btn-sm">Limpar</button>
+                      <span id="paginas-selecionadas" class="selection-count">0 selecionadas</span>
+                    </div>
+                    <div id="lista-paginas" class="item-list">
+                      <div class="placeholder">
+                        <i class="fas fa-file-alt"></i>
+                        <p>Clique em "Buscar" para carregar suas páginas</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <button id="salvar-selecao-paginas" class="btn btn-success btn-sm"> <!-- ID RENOMEADO -->
+                      <i class="fas fa-save"></i>
+                      Salvar Seleção
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-conteudo-paginas">
+              <div class="content-grid">
+                <div class="card">
+                  <div class="card-header">
+                    <h3>Conteúdo da Postagem</h3>
+                  </div>
+                  <div class="card-content">
+                    <div class="form-group">
+                      <label>Texto</label>
+                      <textarea id="texto-post-paginas" placeholder="Digite o texto para páginas..."></textarea>
+                      <div class="char-counter">
+                        <span id="char-count-paginas">0</span>/5000
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label>Imagens</label>
+                      <input type="file" id="upload-imagens-paginas" multiple accept="image/*" hidden>
+                      <button id="btn-upload-paginas" class="btn btn-secondary">
+                        <i class="fas fa-image"></i>
+                        Adicionar Imagens
+                      </button>
+                      <div id="preview-imagens-paginas" class="image-preview"></div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Intervalo (segundos)</label>
+                        <input type="number" id="intervalo-posts-paginas" value="30" min="10" max="300">
+                      </div>
+                      <div class="form-group">
+                        <label>Modo</label>
+                        <select id="modo-postagem-paginas">
+                          <option value="imediato">Imediato</option>
+                          <option value="agendado">Agendado</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div id="agendamento-container-paginas" class="hidden">
+                      <div class="form-row">
+                        <div class="form-group">
+                          <label>Data</label>
+                          <input type="date" id="data-agendamento-paginas">
+                        </div>
+                        <div class="form-group">
+                          <label>Hora</label>
+                          <input type="time" id="hora-agendamento-paginas">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <button id="salvar-conteudo-paginas" class="btn btn-secondary">
+                      <i class="fas fa-save"></i>
+                      Salvar
+                    </button>
+                    <button id="iniciar-postagem-paginas" class="btn btn-success">
+                      <i class="fas fa-play"></i>
+                      Iniciar Postagem
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="hidden">
+      <div class="spinner"></div>
+      <p>Carregando...</p>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
